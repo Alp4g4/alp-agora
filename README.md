@@ -12,7 +12,7 @@ A Claude Code marketplace of skills and agents that hold how I work: the rules, 
 | `factory` | A skill that creates or updates the GitHub labels of the factory on a repository |
 | `specs` | The shared formats of the agents: the tech spec template and its validator. Agents that write or read a spec install it |
 | `product-agent` | `product-agent`, an agent that grills a functional need, looks for what already exists, plans the delivery in versions, and writes the GitHub issues |
-| `dev-agent` | `senior-dev`, an agent that implements a tech spec on a branch you prepared, opens a pull request, and handles the review rounds. It never merges |
+| `dev-agent` | `techlead`, an agent that splits a functional issue into technical sub-issues, and `senior-dev`, an agent that implements a tech spec on a branch you prepared, opens a pull request, and handles the review rounds. It never merges |
 
 ### Skills
 
@@ -35,6 +35,7 @@ A Claude Code marketplace of skills and agents that hold how I work: the rules, 
 | Agent | Started with |
 |---|---|
 | `product-agent:product-agent` | `claude --agent product-agent:product-agent "<the need in a sentence>"`, see `plugins/product-agent/README.md` |
+| `dev-agent:techlead` | `claude -p --agent dev-agent:techlead "split <issue URL>"`, see `plugins/dev-agent/README.md` |
 | `dev-agent:senior-dev` | `claude --agent dev-agent:senior-dev "implement tech-specs/FND-111.md"` or `"review <PR URL>"`, see `plugins/dev-agent/README.md` |
 
 ## Install

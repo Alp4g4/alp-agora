@@ -1,4 +1,18 @@
-# dev-agent: senior-dev
+# dev-agent: techlead and senior-dev
+
+Two agents that take a functional issue to merged-ready code. `techlead` splits the issue into technical sub-issues; `senior-dev` implements each sub-issue as a pull request.
+
+## techlead
+
+Takes a functional issue (the format of `product-agent:write-issues`: Context, User story, Acceptance criteria, Out of scope), explores the code, loads the skills of the stack, designs the solution, and creates ordered sub-issues under it. Each sub-issue is one pull request for `senior-dev`, with Context, Acceptance criteria, Technical notes, Out of scope, Depends on, and the skill labels (`skill:go`, `skill:go-sql`, `skill:go-ssr`, `skill:ui-ux-design`) `senior-dev` loads its skills from. It ends with a comment on the issue summarizing the plan.
+
+```sh
+claude -p --agent dev-agent:techlead "split https://github.com/org/repo/issues/12"
+```
+
+It only splits issues labelled `status:ready`, the label you set once you have validated a functional issue; on any other issue it comments and stops. It never edits files, commits or opens pull requests. If the issue is unclear, already split, or too big, it comments on it, adds the `input_needed` label, and stops. Read the sub-issues before giving them to `senior-dev`: close or edit any you disagree with. Its permissions in the target repo's `.claude/settings.json`: `Bash(gh issue view:*)`, `Bash(gh issue create:*)`, `Bash(gh issue comment:*)`, `Bash(gh issue edit:*)`, `Bash(gh label:*)`, `Bash(gh repo view:*)`, `Bash(gh api:*)`.
+
+## senior-dev
 
 An agent that takes a tech spec, implements it, verifies it, opens a PR and handles review rounds until you approve. It never merges.
 
