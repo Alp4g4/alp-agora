@@ -43,9 +43,9 @@ As a <role>, I want <capability>, so that <benefit>.
 - [ ] <Only in a `status:draft` issue: each question still to answer, and who can answer it.>
 ```
 
-## Status label
+## Labels
 
-Every issue gets exactly one status label, which tells the human what to do with it:
+Every issue gets the `type:story` label, which marks it as a functional story, and exactly one status label, which tells the human what to do with it:
 
 | Label | When | What the human does |
 |---|---|---|
@@ -54,7 +54,7 @@ Every issue gets exactly one status label, which tells the human what to do with
 
 A `status:to-validate` issue has no Open questions section. A `status:draft` issue always has one, with at least one question.
 
-**A `status:draft` issue also gets the `input_needed` label**, the label every agent of this marketplace uses when it waits for an answer from the human. The human removes it once the Open questions are answered.
+**A `status:draft` issue also gets the `input-needed` label**, the label every agent of this marketplace uses when it waits for an answer from the human. The human removes it once the Open questions are answered.
 
 ## Rules of each section
 
@@ -72,18 +72,19 @@ A `status:to-validate` issue has no Open questions section. A `status:draft` iss
    gh api repos/{owner}/{repo}/milestones --jq '.[].title'
    gh api repos/{owner}/{repo}/milestones -f title="v1"
    ```
-3. **Create the status labels** if they do not exist:
+3. **Create the labels** if they do not exist (the same names, colors and descriptions as the `factory:sync-labels` list):
    ```sh
    gh label list --json name --jq '.[].name'
-   gh label create "status:draft" --color FBCA04 --description "Product issue with open questions"
-   gh label create "status:to-validate" --color 0E8A16 --description "Product issue complete, waiting for human validation"
-   gh label create "input_needed" --color D93F0B --description "An agent waits for an answer from the human"
+   gh label create "type:story" --color 5319E7 --description "A product story: what is needed and why"
+   gh label create "status:draft" --color CFD3D7 --description "Being defined or written"
+   gh label create "status:to-validate" --color FBCA04 --description "Waiting for human approval"
+   gh label create "input-needed" --color D93F0B --description "Blocked, waiting for a human answer"
    ```
 4. **Create the issues in the plan's order**, so a dependency exists before the issue that depends on it. Write each body to a temporary file, then:
    ```sh
-   gh issue create --title "<title>" --body-file <file> --milestone "v1" --label "status:to-validate"
+   gh issue create --title "<title>" --body-file <file> --milestone "v1" --label "type:story" --label "status:to-validate"
    ```
-   When the issue has open questions, use `--label "status:draft" --label "input_needed"` instead.
+   When the issue has open questions, use `--label "status:draft" --label "input-needed"` instead of `status:to-validate`.
    Replace `#<number>` placeholders in Depends on and Out of scope with the numbers of the issues just created.
 5. **Finish with the list**: version, status label, title and URL of every issue created, and the open questions of the drafts.
 

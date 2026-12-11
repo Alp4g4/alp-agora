@@ -28,7 +28,7 @@ skills/write-issues/SKILL.md            end: the issue format, and creating the 
 ## Open questions      only in a status:draft issue
 ```
 
-Each issue gets one status label: `status:draft` when the agent still has open questions (with the `input_needed` label too), `status:to-validate` when it is complete and waits for your validation. To validate an issue, replace its label with `status:ready`: it is the only status `dev-agent:techlead` splits.
+Each issue gets one status label: `status:draft` when the agent still has open questions (with the `input-needed` label too), `status:to-validate` when it is complete and waits for your validation. To validate an issue, replace its label with `status:ready`: it is the only status `dev-agent:techlead` splits.
 
 The full format and its rules are in `skills/write-issues/SKILL.md`. The sections match what `dev-agent:senior-dev` reads when it implements an issue.
 
