@@ -1,0 +1,9 @@
+{
+  "name": "product-agent",
+  "description": "A product agent that turns a functional need into GitHub issues: it grills the need until the problem and the why are clear, searches the project for an existing feature or workaround, proposes a delivery plan split into versions (v1, v2, ...), and writes one issue per story with a context, a user story, acceptance criteria and an out of scope section.",
+  "author": { "name": "Alpaga" },
+  "homepage": "https://github.com/Alp4g4/alp-agora",
+  "repository": "https://github.com/Alp4g4/alp-agora",
+  "license": "MIT",
+  "keywords": ["agent", "product", "user-story", "acceptance-criteria", "github-issues", "discovery"]
+}

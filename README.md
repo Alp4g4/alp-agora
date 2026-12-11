@@ -11,6 +11,7 @@ A Claude Code marketplace of skills and agents that hold how I work: the rules, 
 | `clean-coder` | A skill with the basic rules of a clean coder, to respect when writing code, whatever the language |
 | `factory` | A skill that creates or updates the GitHub labels of the factory on a repository |
 | `specs` | The shared formats of the agents: the tech spec template and its validator. Agents that write or read a spec install it |
+| `product-agent` | `product-agent`, an agent that grills a functional need, looks for what already exists, plans the delivery in versions, and writes the GitHub issues |
 | `dev-agent` | `senior-dev`, an agent that implements a tech spec on a branch you prepared, opens a pull request, and handles the review rounds. It never merges |
 
 ### Skills
@@ -24,11 +25,16 @@ A Claude Code marketplace of skills and agents that hold how I work: the rules, 
 | `web-design:ui-ux-design` | the theme of design tokens, the component catalog, accessibility, and responsive layouts |
 | `clean-coder:clean-coder` | the basic rules to respect when writing code in a codebase |
 | `factory:sync-labels` | creating or updating the factory labels on a GitHub repository |
+| `product-agent:discover-need` | grilling a functional need until the problem, the user and the why are clear |
+| `product-agent:find-existing-solution` | searching a project for a feature or workaround that already answers a need |
+| `product-agent:plan-delivery` | splitting a need into stories and versions v1, v2, ... |
+| `product-agent:write-issues` | the format of a product issue on GitHub, and creating the issues of a plan |
 
 ### Agents
 
 | Agent | Started with |
 |---|---|
+| `product-agent:product-agent` | `claude --agent product-agent:product-agent "<the need in a sentence>"`, see `plugins/product-agent/README.md` |
 | `dev-agent:senior-dev` | `claude --agent dev-agent:senior-dev "implement tech-specs/FND-111.md"` or `"review <PR URL>"`, see `plugins/dev-agent/README.md` |
 
 ## Install
@@ -40,6 +46,7 @@ A Claude Code marketplace of skills and agents that hold how I work: the rules, 
 /plugin install clean-coder@alp-agora
 /plugin install factory@alp-agora
 /plugin install specs@alp-agora
+/plugin install product-agent@alp-agora
 /plugin install dev-agent@alp-agora
 ```
 

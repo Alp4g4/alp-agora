@@ -20,6 +20,10 @@
       "source": "./plugins/clean-coder"
     },
     {
+      "name": "product-agent",
+      "source": "./plugins/product-agent"
+    },
+    {
       "name": "factory",
       "source": "./plugins/factory"
     }
