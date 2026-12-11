@@ -14,6 +14,10 @@
     {
       "name": "dev-agent",
       "source": "./plugins/dev-agent"
+    },
+    {
+      "name": "clean-coder",
+      "source": "./plugins/clean-coder"
     }
   ]
 }

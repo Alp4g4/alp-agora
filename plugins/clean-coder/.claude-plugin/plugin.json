@@ -1,0 +1,9 @@
+{
+  "name": "clean-coder",
+  "description": "The basic rules of a clean coder, to respect when writing code in a codebase, whatever the language",
+  "author": { "name": "Alpaga" },
+  "homepage": "https://github.com/Alp4g4/alp-agora",
+  "repository": "https://github.com/Alp4g4/alp-agora",
+  "license": "MIT",
+  "keywords": ["clean-code", "coding-rules", "best-practices"]
+}
