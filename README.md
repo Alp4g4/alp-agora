@@ -10,9 +10,8 @@ A Claude Code marketplace of skills and agents that hold how I work: the rules, 
 | `web-design` | A skill for the UI and UX of web interfaces built with Tailwind CSS, not tied to a language |
 | `clean-coder` | A skill with the basic rules of a clean coder, to respect when writing code, whatever the language |
 | `factory` | A skill that creates or updates the GitHub labels of the factory on a repository |
-| `specs` | The shared formats of the agents: the tech spec template and its validator. Agents that write or read a spec install it |
 | `product-agent` | `product-agent`, an agent that grills a functional need, looks for what already exists, plans the delivery in versions, and writes the GitHub issues |
-| `dev-agent` | `techlead`, an agent that splits a functional issue into technical sub-issues, and `senior-dev`, an agent that implements a tech spec on a branch you prepared, opens a pull request, and handles the review rounds. It never merges |
+| `dev-agent` | `techlead`, an agent that splits a functional issue into technical sub-issues, and `senior-dev`, an agent that implements a validated sub-issue on a branch you prepared, opens a pull request, and handles the review rounds. It never merges |
 
 ### Skills
 
@@ -36,7 +35,7 @@ A Claude Code marketplace of skills and agents that hold how I work: the rules, 
 |---|---|
 | `product-agent:product-agent` | `claude --agent product-agent:product-agent "<the need in a sentence>"`, see `plugins/product-agent/README.md` |
 | `dev-agent:techlead` | `claude -p --agent dev-agent:techlead "split <issue URL>"`, see `plugins/dev-agent/README.md` |
-| `dev-agent:senior-dev` | `claude --agent dev-agent:senior-dev "implement tech-specs/FND-111.md"` or `"review <PR URL>"`, see `plugins/dev-agent/README.md` |
+| `dev-agent:senior-dev` | `claude -p --agent dev-agent:senior-dev "implement <issue URL>"` or `"review <PR URL>"`, see `plugins/dev-agent/README.md` |
 
 ## Install
 
@@ -46,7 +45,6 @@ A Claude Code marketplace of skills and agents that hold how I work: the rules, 
 /plugin install web-design@alp-agora
 /plugin install clean-coder@alp-agora
 /plugin install factory@alp-agora
-/plugin install specs@alp-agora
 /plugin install product-agent@alp-agora
 /plugin install dev-agent@alp-agora
 ```
@@ -72,7 +70,7 @@ plugins/<plugin>/
 - **A skill stands alone.** It never requires another plugin. Skills of the same plugin may point to each other by name.
 - **`SKILL.md` routes, the files hold the rules.** It stays short and tells which file to read for a task, so a task loads only what it needs. Every other file is linked directly from it.
 - **Examples compile.** Code in `references/` is tested before it is published.
-- **Checks are scripts.** What a command can verify (the dependency rule, a tech spec's format, `make check`) is a script, not an instruction.
+- **Checks are scripts.** What a command can verify (the dependency rule, `make check`) is a script, not an instruction.
 
 ## Checking the marketplace
 

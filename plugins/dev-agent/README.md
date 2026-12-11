@@ -1,6 +1,6 @@
 # dev-agent: techlead and senior-dev
 
-Two agents that take a functional issue to merged-ready code. `techlead` splits the issue into technical sub-issues; `senior-dev` implements each sub-issue as a pull request.
+Two agents that take a validated functional issue to a pull request ready to merge. `techlead` splits the issue into technical sub-issues; `senior-dev` implements each sub-issue as a pull request.
 
 ## techlead
 
@@ -14,46 +14,57 @@ It only splits issues labelled `status:ready`, the label you set once you have v
 
 ## senior-dev
 
-An agent that takes a tech spec, implements it, verifies it, opens a PR and handles review rounds until you approve. It never merges.
+Takes a technical sub-issue written by `techlead` and validated by you (`status:ready`), implements it, verifies it, opens a pull request, and handles the review rounds until you approve. It never merges.
+
+```sh
+claude -p --agent dev-agent:senior-dev "implement https://github.com/org/repo/issues/13"
+claude -p --agent dev-agent:senior-dev "review https://github.com/org/repo/pull/21"
+```
+
+### What runs where
+
+You prepare the repository: the right clone, up to date, checked out on a branch whose name contains the issue number (`13-invoices-export`, `feat/13`). For a review, check out the PR's branch.
+
+The agent then does the rest:
+
+- **implement**: checks the issue is open, labelled `status:ready`, and a sub-issue (it reads the parent story for the why), checks every issue in its `Depends on` is closed, loads `clean-coder` and the skills of its `skill:` labels, follows the Technical notes, covers each acceptance criterion with a test, runs the definition of done, commits `#13: <summary>`, opens a PR with `Closes #13` and `Part of #<parent>`, and moves the issue from `status:in-progress` to `status:in-review`.
+- **review**: reads every comment of the PR, applies it or pushes back with a reason, verifies again, pushes one new commit per round (`#13: address review (round N)`), replies to each inline comment, and moves the issue back to `status:in-review`.
+
+When it needs you (an unclear spec, a dependency still open, Technical notes that contradict the code, a wrong branch), it comments on the issue, adds `input-needed`, and stops. On an issue not labelled `status:ready`, it comments and stops without adding a label. It never clones, switches branches or rebases.
+
+## Files
 
 ```
+agents/techlead.md       the agent: dev-agent:techlead
 agents/senior-dev.md     the agent: dev-agent:senior-dev
 hooks/hooks.json         registers the guard on every Bash call
-hooks/guard-bash.sh      inside senior-dev only: blocks push to main/master, plain --force, gh pr merge
-(validate-tech-spec.sh    comes from the specs plugin: format checker + format doc and example, --help)
+hooks/guard-bash.sh      inside techlead and senior-dev only: blocks push to main/master, plain --force, gh pr merge
 ```
-
-## What runs where
-
-You prepare the repository: the right clone, up to date, checked out on the tech spec's branch. The branch name must contain the tech spec's `id` (`fnd-111`, `feat/FND-111-healthz`).
-
-The agent then does the rest, in order: validates the tech spec with `validate-tech-spec.sh` and reads its metadata (`id`, `project_name`, `url`, `base`, `stack`, `type`, `story`, `depends_on`), checks that `origin` is the spec's `url` and that the current branch contains its `id`, reads the whole file, and does the work. If the spec is invalid or the repository or branch is wrong, it stops and tells you. It never clones, switches branches or rebases.
 
 ## One-time setup
 
-1. Install the tools you need: `gh` (logged in with `gh auth login`), `jq`, `git`, and your stack toolchains.
-2. **Install the plugin at user scope**, so the agent is available in every repo. The agent works *inside the target repo*, so that the repo's `CLAUDE.md` loads and the checks run on the right code:
+1. Install the tools: `gh` (logged in with `gh auth login`), `jq`, `git`, and your stack toolchains.
+2. **Install the plugins**: `dev-agent`, `clean-coder` (both agents load it), and the plugins of your stack (`go`, and `web-design` for `skill:ui-ux-design`):
    ```
-   /plugin install dev-agent --marketplace Alp4g4/alp-agora
+   /plugin install dev-agent@alp-agora
+   /plugin install clean-coder@alp-agora
+   /plugin install go@alp-agora
    ```
-   Install the `specs` plugin too: it holds the tech spec format and its validator (`validate-tech-spec.sh`), which the agent calls.
-   ```
-   /plugin install specs --marketplace Alp4g4/alp-agora
-   ```
-   Install the plugins of the stack too (`go`, and `web-design` for `go-ssr`): the agent loads their skills in Step 2.
-3. On GitHub, enable **branch protection** on `main`: require a PR and an approval. The hooks are only a guardrail.
-4. Add a `CLAUDE.md` to each target repo saying how to run, test and lint it, plus any project-specific conventions.
-5. Add the agent's permissions to each target repo's `.claude/settings.json`. The agent runs non-interactively, so nobody can accept a permission prompt: a tool call that isn't allowed is denied. Start from the commands the agent runs, and add your stack's toolchain:
+3. **Create the labels** on each target repo once, with the `factory:sync-labels` skill. The agents move issues through `status:*` labels and expect them to exist.
+4. On GitHub, enable **branch protection** on `main`: require a PR and an approval. The hook is only a guardrail.
+5. Add a `CLAUDE.md` to each target repo saying how to run, test and lint it, plus any project-specific conventions.
+6. Add the agents' permissions to each target repo's `.claude/settings.json`. They run non-interactively, so nobody can accept a permission prompt: a tool call that isn't allowed is denied. Start from the commands they run, and add your stack's toolchain:
    ```json
    {
      "permissions": {
        "allow": [
          "Edit", "Write",
-         "Bash(validate-tech-spec.sh:*)",
-         "Bash(git remote get-url:*)", "Bash(git branch --show-current)",
+         "Bash(git remote get-url:*)", "Bash(git branch --show-current)", "Bash(git fetch:*)",
          "Bash(git status:*)", "Bash(git log:*)", "Bash(git diff:*)",
          "Bash(git add:*)", "Bash(git commit:*)", "Bash(git push:*)",
-         "Bash(gh repo view:*)", "Bash(gh pr view:*)", "Bash(gh pr create:*)", "Bash(gh api:*)",
+         "Bash(gh repo view:*)", "Bash(gh issue view:*)", "Bash(gh issue create:*)",
+         "Bash(gh issue edit:*)", "Bash(gh issue comment:*)", "Bash(gh label:*)",
+         "Bash(gh pr view:*)", "Bash(gh pr create:*)", "Bash(gh api:*)",
          "Bash(make check)",
          "Bash(go test:*)", "Bash(go build:*)", "Bash(go vet:*)"
        ]
@@ -62,41 +73,7 @@ The agent then does the rest, in order: validates the tech spec with `validate-t
    ```
    The guard hook still blocks pushing to `main`/`master`, plain force-push and `gh pr merge`, even when `git push` and `gh` are allowed.
 
-## Run it
-
-The agent runs without you, in non-interactive mode. From the root of the target repo, on the tech spec's branch:
-
-```sh
-claude -p --agent dev-agent:senior-dev --output-format json "implement tech-specs/FND-111.md"
-claude -p --agent dev-agent:senior-dev --output-format json "review https://github.com/org/repo/pull/12"   # on the PR's branch
-```
-
-Every run ends with one JSON object as the agent's final message (the `result` field of the JSON output, next to `session_id`):
-
-```json
-{"status": "need_inputs", "mode": "implement", "id": "FND-111",
- "summary": "Plan written in PLAN.md: ...", "questions": ["Do you approve the plan in PLAN.md?"],
- "plan": "PLAN.md", "pr_url": null, "error": null}
-```
-
-| `status`      | Meaning | What you do |
-|---------------|---------|-------------|
-| `succeeded`   | PR opened (implement) or review round pushed (review): `pr_url` | review the PR |
-| `need_inputs` | the agent needs an answer: invalid or unclear tech spec, dependency not merged, plan approval: `questions` | answer by resuming the session |
-| `failed`      | the agent can't do the job: wrong repository or branch, missing plugin or skill, stuck: `error` | fix the cause, run it again |
-
-To answer a `need_inputs`, resume the same session:
-
-```sh
-claude -p --agent dev-agent:senior-dev --output-format json --resume <session_id> "Plan approved."
-```
-
-Tech specs live in the `tech-specs/` folder of each project. Format, the purpose of each field, and an example: `validate-tech-spec.sh --help`. To check a tech spec by hand: `validate-tech-spec.sh tech-specs/FND-111.md`.
-
-The agent never commits `PLAN.md` (where it writes its plan) or anything in `tech-specs/`. Adding `PLAN.md` to the repo's `.gitignore` or `.git/info/exclude` keeps it out of `git status` too.
-
 ## Tuning as trust grows
 
-- Remove the "Plan approval" paragraph in `senior-dev.md` to let it run end to end.
-- When a run ends in `failed` because a command was denied, add that command to the repo's `.claude/settings.json` (setup step 5). A `permissionMode` or tools list in the agent's frontmatter would not replace it: plugin agents ignore `permissionMode`.
+- When a run stops because a command was denied, add that command to the repo's `.claude/settings.json` (setup step 6). A `permissionMode` or tools list in the agent's frontmatter would not replace it: plugin agents ignore `permissionMode`.
 - Track the number of review rounds per PR. That's your quality metric.
