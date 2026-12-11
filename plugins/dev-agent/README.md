@@ -4,7 +4,7 @@ Two agents that take a functional issue to merged-ready code. `techlead` splits 
 
 ## techlead
 
-Takes a functional issue (the format of `product-agent:write-issues`: Context, User story, Acceptance criteria, Out of scope), explores the code, loads the skills of the stack, designs the solution, and creates ordered sub-issues under it. Each sub-issue is one pull request for `senior-dev`, with Context, Acceptance criteria, Technical notes, Out of scope, Depends on, and the skill labels (`skill:go`, `skill:go-sql`, `skill:go-ssr`, `skill:ui-ux-design`) `senior-dev` loads its skills from. It ends with a comment on the issue summarizing the plan.
+Takes a functional issue (the format of `product-agent:write-issues`: Context, User story, Acceptance criteria, Out of scope), explores the code, loads the skills of the stack, designs the solution, and creates ordered sub-issues under it. Each sub-issue is one pull request for `senior-dev`, with Context, Acceptance criteria, Technical notes, Out of scope, Depends on, and the skill labels (`skill:go`, `skill:go-sql`, `skill:go-ssr`, `skill:ui-ux-design`) `senior-dev` loads its skills from. Every sub-issue is created with `status:to-validate`: review each spec and move it to `status:ready` when you approve it: `senior-dev` only implements `status:ready` sub-issues. It ends with a comment on the issue summarizing the plan.
 
 ```sh
 claude -p --agent dev-agent:techlead "split https://github.com/org/repo/issues/12"
