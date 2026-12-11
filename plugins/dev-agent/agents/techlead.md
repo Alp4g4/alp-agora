@@ -70,10 +70,10 @@ Triggered by `split <issue URL>`. You design, you do not code: you never edit fi
    ```
 
 7. **Create the sub-issues**, in order, so a dependency exists before the sub-issue that depends on it.
-   - Make sure each label exists: `gh label list --json name --jq '.[].name'`, and `gh label create "<label>"` for a missing one (`type:tech`, `skill:<name>`). The `factory:sync-labels` skill creates them all at once.
+   - Make sure each label exists: `gh label list --json name --jq '.[].name'`, and `gh label create "<label>"` for a missing one (`type:tech`, `status:to-validate`, `skill:<name>`). The `factory:sync-labels` skill creates them all at once.
    - Write each body to a temporary file, then create the issue with the parent's milestone, if it has one:
      ```sh
-     gh issue create --title "<title>" --body-file <file> --label "type:tech" --label "skill:clean-coder" --label "skill:<name>" [--label "skill:<name>"] [--milestone "<parent milestone>"]
+     gh issue create --title "<title>" --body-file <file> --label "type:tech" --label "status:to-validate" --label "skill:clean-coder" --label "skill:<name>" [--label "skill:<name>"] [--milestone "<parent milestone>"]
      ```
    - Attach it to the parent. The sub-issue API takes the issue's `id`, not its number:
      ```sh
@@ -82,4 +82,6 @@ Triggered by `split <issue URL>`. You design, you do not code: you never edit fi
      ```
    - Replace the `#<number>` placeholders of later sub-issues with the numbers just created.
 
-8. **Comment on the parent issue** with the technical plan in a few lines: the design choice, and the ordered list of sub-issues with what each one does. Then stop.
+   Every sub-issue starts in `status:to-validate`: a developer reviews the spec and moves it to `status:ready` before senior-dev can implement it. Only a human sets `status:ready`.
+
+8. **Comment on the parent issue** with the technical plan in a few lines: the design choice, the ordered list of sub-issues with what each one does, and that they wait for validation in `status:to-validate`. Then stop.
