@@ -10,7 +10,7 @@ Takes a functional issue (the format of `product-agent:write-issues`: Context, U
 claude -p --agent dev-agent:techlead "split https://github.com/org/repo/issues/12"
 ```
 
-It only splits issues labelled `status:ready`, the label you set once you have validated a functional issue; on any other issue it comments and stops. It never edits files, commits or opens pull requests. If the issue is unclear, already split, or too big, it comments on it, adds the `input_needed` label, and stops. Read the sub-issues before giving them to `senior-dev`: close or edit any you disagree with. Its permissions in the target repo's `.claude/settings.json`: `Bash(gh issue view:*)`, `Bash(gh issue create:*)`, `Bash(gh issue comment:*)`, `Bash(gh issue edit:*)`, `Bash(gh label:*)`, `Bash(gh repo view:*)`, `Bash(gh api:*)`.
+It only splits issues labelled `status:ready`, the label you set once you have validated a functional issue; on any other issue it comments and stops. It never edits files, commits or opens pull requests. If the issue is unclear, already split, or too big, it comments on it, adds the `input-needed` label, and stops. Read the sub-issues before giving them to `senior-dev`: close or edit any you disagree with. Its permissions in the target repo's `.claude/settings.json`: `Bash(gh issue view:*)`, `Bash(gh issue create:*)`, `Bash(gh issue comment:*)`, `Bash(gh issue edit:*)`, `Bash(gh label:*)`, `Bash(gh repo view:*)`, `Bash(gh api:*)`.
 
 ## senior-dev
 
