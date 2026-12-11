@@ -18,6 +18,10 @@
     {
       "name": "clean-coder",
       "source": "./plugins/clean-coder"
+    },
+    {
+      "name": "factory",
+      "source": "./plugins/factory"
     }
   ]
 }

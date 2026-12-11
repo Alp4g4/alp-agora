@@ -1,0 +1,9 @@
+{
+  "name": "factory",
+  "description": "Skills to set up a repository for the AlpAcademy factory",
+  "author": { "name": "Alpaga" },
+  "homepage": "https://github.com/Alp4g4/alp-agora",
+  "repository": "https://github.com/Alp4g4/alp-agora",
+  "license": "MIT",
+  "keywords": ["github", "labels", "workflow"]
+}

@@ -9,6 +9,7 @@ A Claude Code marketplace of skills and agents that hold how I work: the rules, 
 | `go` | Skills for Go applications: clean architecture, SQL with sqlc and goose, server-rendered pages with templ and htmx, and the definition of done of a Go change |
 | `web-design` | A skill for the UI and UX of web interfaces built with Tailwind CSS, not tied to a language |
 | `clean-coder` | A skill with the basic rules of a clean coder, to respect when writing code, whatever the language |
+| `factory` | A skill that creates or updates the GitHub labels of the factory on a repository |
 | `specs` | The shared formats of the agents: the tech spec template and its validator. Agents that write or read a spec install it |
 | `dev-agent` | `senior-dev`, an agent that implements a tech spec on a branch you prepared, opens a pull request, and handles the review rounds. It never merges |
 
@@ -22,6 +23,7 @@ A Claude Code marketplace of skills and agents that hold how I work: the rules, 
 | `go:go-definition-of-done` | the `make check` gate a Go change must pass, and its template |
 | `web-design:ui-ux-design` | the theme of design tokens, the component catalog, accessibility, and responsive layouts |
 | `clean-coder:clean-coder` | the basic rules to respect when writing code in a codebase |
+| `factory:sync-labels` | creating or updating the factory labels on a GitHub repository |
 
 ### Agents
 
@@ -36,6 +38,7 @@ A Claude Code marketplace of skills and agents that hold how I work: the rules, 
 /plugin install go@alp-agora
 /plugin install web-design@alp-agora
 /plugin install clean-coder@alp-agora
+/plugin install factory@alp-agora
 /plugin install specs@alp-agora
 /plugin install dev-agent@alp-agora
 ```
